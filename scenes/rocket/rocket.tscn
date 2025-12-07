@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3kv7xm9q2hxy"]
+
+[ext_resource type="Script" path="res://scenes/rocket/rocket.gd" id="1_rocket"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rocket"]
+size = Vector2(24, 12)
+
+[node name="Rocket" type="Area2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_rocket")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.5, 0, 1)
+scale = Vector2(1.5, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rocket")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true

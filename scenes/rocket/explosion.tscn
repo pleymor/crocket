@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck8m3n5p9qrxy"]
+
+[ext_resource type="Script" path="res://scenes/rocket/explosion.gd" id="1_explosion"]
+
+[node name="Explosion" type="Node2D"]
+script = ExtResource("1_explosion")

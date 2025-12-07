@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cx2m8n4p7qrst"]
+
+[ext_resource type="Script" path="res://scenes/rocket/explosion_flame.gd" id="1_flame"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flame"]
+size = Vector2(56, 56)
+
+[node name="ExplosionFlame" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_flame")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.6, 0, 1)
+scale = Vector2(3.5, 3.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_flame")

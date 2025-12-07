@@ -1,0 +1,74 @@
+[gd_scene load_steps=3 format=3 uid="uid://dm8n3p6r9swyz"]
+
+[ext_resource type="Script" path="res://scenes/main/main_menu.gd" id="1_menu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 64
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "CROCKET"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="PlayerCountContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="LeftArrow" type="Label" parent="VBoxContainer/PlayerCountContainer"]
+layout_mode = 2
+text = "< "
+
+[node name="PlayerCountLabel" type="Label" parent="VBoxContainer/PlayerCountContainer"]
+layout_mode = 2
+text = "2 Players"
+
+[node name="RightArrow" type="Label" parent="VBoxContainer/PlayerCountContainer"]
+layout_mode = 2
+text = " >"
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "START GAME"
+
+[node name="ControlsLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "P1: ZQSD + E (fire) + A (deflect)
+P2: Arrows + RCtrl (fire) + RShift (deflect)
+P3-4: Gamepads"
+horizontal_alignment = 1

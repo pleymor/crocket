@@ -1,50 +1,53 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Crocket Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Scene-Based Architecture
+Chaque élément du jeu est une scène Godot autonome et réutilisable. Les scènes doivent être indépendantes avec des interfaces claires via signals. Privilégier la composition à l'héritage.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Signal-Driven Communication
+Les communications inter-objets passent par les signals Godot. Pas de références directes entre scènes non-parentes. Un Autoload EventBus pour les événements globaux (game_over, round_start, etc.).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Séparation Logique/Présentation
+Les scripts de logique de jeu ne manipulent pas directement les visuels. Utiliser des AnimationPlayers et des scripts dédiés pour les effets visuels. Facilite le testing et la maintenance.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Testing via GUT
+Tests unitaires avec GUT (Godot Unit Testing). Tester la logique de jeu indépendamment des nodes visuels. Focus sur: mécanique de tir, détection de collision, renvoi de roquettes.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Performance First
+Le jeu doit tourner à 60 FPS stable. Utiliser le système de collision intégré de Godot. Éviter les allocations en boucle de jeu. Object pooling pour les roquettes et explosions.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Contraintes Techniques
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Moteur**: Godot 4.x (GDScript)
+**Vue**: Top-down 2D avec TileMap
+**Physique**: CharacterBody2D pour les joueurs, Area2D pour les roquettes
+**Input**: Support clavier et manette
+**Multijoueur**: Local uniquement (2-4 joueurs sur même écran)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Structure du Projet
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+```
+project.godot
+scenes/
+├── main/           # Menu, Game manager
+├── player/         # Joueur et ses composants
+├── rocket/         # Roquette et explosion
+├── arena/          # Arènes et obstacles
+└── ui/             # HUD, menus
+scripts/
+├── autoload/       # Singletons (EventBus, GameState)
+├── resources/      # Custom Resources
+└── components/     # Scripts réutilisables
+assets/
+├── sprites/
+├── audio/
+└── fonts/
+tests/              # Tests GUT
+```
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+La constitution guide toutes les décisions d'architecture. Les déviations doivent être documentées et justifiées dans le code. La simplicité prime: YAGNI (You Aren't Gonna Need It).
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07
