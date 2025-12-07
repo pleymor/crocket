@@ -2,17 +2,17 @@
 
 **Date**: 2025-12-07
 **Feature**: 001-core-gameplay
+**Status**: Implemented
 
 ## Entités
 
-### Player
+### Player (IMPLEMENTED)
 
 ```gdscript
 class_name Player extends CharacterBody2D
 
 # Identité
 @export var player_id: int = 0
-@export var player_color: Color = Color.WHITE
 
 # Mouvement
 var base_speed: float = 200.0
@@ -23,24 +23,24 @@ var facing_direction: Vector2 = Vector2.RIGHT
 var can_fire: bool = true
 var fire_cooldown: float = 3.0
 var cooldown_reduction: float = 0.0
-var rocket_speed_bonus: float = 1.0
-var explosion_range_bonus: int = 0
+var rocket_speed_multiplier: float = 1.0
+var explosion_range: int = 2
 
 # Défense
-var can_deflect: bool = false
-var deflect_window: float = 0.2
-var deflect_cooldown: float = 0.5
+var is_deflecting: bool = false
+var can_deflect: bool = true
+const DEFLECT_WINDOW: float = 0.2
+const DEFLECT_COOLDOWN: float = 0.5
 var has_shield: bool = false
 
 # État
 var is_alive: bool = true
-var score: int = 0
 
-# Signals
-signal fired(rocket: Rocket)
-signal deflected(rocket: Rocket)
-signal died()
-signal powerup_collected(type: PowerUpType)
+# Children
+@onready var deflect_zone: Area2D = $DeflectZone
+@onready var fire_cooldown_timer: Timer = $FireCooldownTimer
+@onready var deflect_timer: Timer = $DeflectTimer
+@onready var deflect_cooldown_timer: Timer = $DeflectCooldownTimer
 ```
 
 **Validation**:
@@ -234,25 +234,29 @@ signal player_eliminated(player_id: int)
 
 ---
 
-### EventBus (Autoload)
+### EventBus (Autoload) - IMPLEMENTED
 
 ```gdscript
 extends Node
 
 # Gameplay events
-signal rocket_fired(player_id: int, rocket: Rocket)
-signal rocket_deflected(player_id: int, rocket: Rocket)
-signal rocket_exploded(position: Vector2, range: int)
+signal rocket_fired(player_id: int, rocket: Node2D)
+signal rocket_deflected(player_id: int, rocket: Node2D)
+signal rocket_exploded(position: Vector2, range_tiles: int, owner_id: int)  # owner_id ajouté!
 signal player_died(player_id: int, killer_id: int)
-signal powerup_spawned(powerup: PowerUp, position: Vector2)
-signal powerup_collected(player_id: int, type: PowerUp.Type)
+signal player_spawned(player_id: int, player: Node2D)
+signal powerup_spawned(powerup: Node2D, position: Vector2)
+signal powerup_collected(player_id: int, powerup_type: int)
 signal wall_destroyed(tile_pos: Vector2i)
 
 # Game flow events
-signal round_start_requested()
-signal pause_requested()
-signal resume_requested()
+signal round_started(round_number: int)
+signal round_ended(winner_id: int)  # -1 for draw
+signal game_ended(winner_id: int)
+signal game_reset()
 ```
+
+**Note**: `rocket_exploded` inclut `owner_id` pour attribuer correctement les kills via explosion.
 
 ---
 

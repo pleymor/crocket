@@ -46,57 +46,41 @@ specs/001-core-gameplay/
 └── tasks.md             # Phase 2 output (/speckit.tasks)
 ```
 
-### Source Code (repository root)
+### Source Code (repository root) - IMPLEMENTED
 
 ```text
 project.godot
 scenes/
 ├── main/
-│   ├── main_menu.tscn       # Menu principal
-│   ├── game.tscn            # Scene de jeu principale
-│   └── round_end.tscn       # Ecran fin de round
+│   ├── main_menu.tscn/.gd   # Menu principal (sélection joueurs)
+│   └── game.tscn/.gd        # Scene de jeu principale + UI intégrée
 ├── player/
-│   ├── player.tscn          # CharacterBody2D joueur
-│   └── player_hud.tscn      # Indicateur joueur (vie, power-ups)
+│   └── player.tscn/.gd      # CharacterBody2D joueur avec DeflectZone intégrée
 ├── rocket/
-│   ├── rocket.tscn          # Area2D roquette
-│   └── explosion.tscn       # Explosion en croix
+│   ├── rocket.tscn/.gd      # Area2D roquette avec Timer lifetime
+│   ├── explosion.tscn/.gd   # Gestionnaire d'explosion en croix
+│   └── explosion_flame.tscn/.gd  # Flamme individuelle (Area2D)
 ├── arena/
-│   ├── arena.tscn           # TileMap arène
-│   ├── wall_destructible.tscn
-│   └── wall_indestructible.tscn
-├── powerups/
-│   └── powerup.tscn         # Power-up générique
-└── ui/
-    ├── hud.tscn             # HUD in-game
-    └── scoreboard.tscn      # Tableau des scores
+│   └── arena.tscn/.gd       # Arène avec génération procédurale + custom _draw()
+└── powerups/
+    └── powerup.tscn/.gd     # Power-up générique (Area2D)
 
 scripts/
 ├── autoload/
 │   ├── event_bus.gd         # Singleton signals globaux
-│   ├── game_state.gd        # État du jeu (scores, round)
-│   └── input_manager.gd     # Mapping inputs multi-joueurs
-├── resources/
-│   ├── player_data.gd       # Resource joueur
-│   └── powerup_data.gd      # Resource power-up
-└── components/
-    ├── deflectable.gd       # Component renvoi
-    ├── poolable.gd          # Component object pool
-    └── timer_lifetime.gd    # Component timer auto-destruction
-
-assets/
-├── sprites/
-├── audio/
-└── fonts/
-
-tests/
-├── test_rocket.gd
-├── test_deflection.gd
-├── test_explosion.gd
-└── test_powerups.gd
+│   ├── game_state.gd        # État du jeu (scores, round, alive players)
+│   └── object_pool.gd       # Pool pour rockets, flames, powerups
+└── resources/
+    ├── player_data.gd       # Données statiques joueur (couleurs)
+    └── powerup_data.gd      # Enum et données power-ups
 ```
 
-**Structure Decision**: Structure Godot standard avec séparation scenes/scripts/assets. Les autoloads gèrent l'état global et la communication. Les components sont des scripts réutilisables attachables.
+**Implementation Notes**:
+- Pas de TileMap avec textures: utilisation de custom `_draw()` pour le rendu de l'arène
+- Murs créés dynamiquement comme `StaticBody2D` pour les collisions
+- UI intégrée directement dans game.tscn (CanvasLayer avec Labels)
+- `explosion_flame.tscn` ajouté pour gérer les flammes individuelles
+- Utilisation de `call_deferred()` et `set_deferred()` pour éviter les erreurs de physics callbacks
 
 ## Complexity Tracking
 

@@ -2,7 +2,7 @@
 
 **Feature Branch**: `001-core-gameplay`
 **Created**: 2025-12-07
-**Status**: Draft
+**Status**: Implemented
 **Input**: Bomberman-like avec roquettes et mécanique de renvoi
 
 ## Clarifications
