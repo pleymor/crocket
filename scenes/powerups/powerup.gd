@@ -14,10 +14,27 @@ signal collected(by_player_id: int)
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
-	# Create placeholder texture
+	# Create powerup texture - glowing circle
 	if sprite.texture == null:
-		var img := Image.create(12, 12, false, Image.FORMAT_RGBA8)
-		img.fill(Color.WHITE)
+		var size := 24
+		var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+		var center := Vector2(size / 2, size / 2)
+
+		for x in range(size):
+			for y in range(size):
+				var dist := Vector2(x, y).distance_to(center)
+				var norm_dist := dist / (size / 2)
+
+				if norm_dist < 0.7:
+					# Solid inner circle
+					img.set_pixel(x, y, Color(1, 1, 1, 1))
+				elif norm_dist < 1.0:
+					# Glow outer ring
+					var alpha := 1.0 - (norm_dist - 0.7) / 0.3
+					img.set_pixel(x, y, Color(1, 1, 1, alpha * 0.7))
+				else:
+					img.set_pixel(x, y, Color(0, 0, 0, 0))
+
 		sprite.texture = ImageTexture.create_from_image(img)
 
 

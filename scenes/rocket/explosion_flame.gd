@@ -13,10 +13,27 @@ var is_active: bool = false
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
-	# Create placeholder texture
+	# Create flame texture - radial gradient
 	if sprite.texture == null:
-		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		img.fill(Color.WHITE)
+		var size := 48
+		var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+		var center := Vector2(size / 2, size / 2)
+
+		for x in range(size):
+			for y in range(size):
+				var dist := Vector2(x, y).distance_to(center)
+				var norm_dist := dist / (size / 2)
+
+				if norm_dist < 1.0:
+					# Gradient from yellow center to orange/red edge
+					var alpha := 1.0 - norm_dist * 0.5
+					var r := 1.0
+					var g := 0.8 - norm_dist * 0.5
+					var b := 0.2 - norm_dist * 0.2
+					img.set_pixel(x, y, Color(r, maxf(0, g), maxf(0, b), alpha))
+				else:
+					img.set_pixel(x, y, Color(0, 0, 0, 0))
+
 		sprite.texture = ImageTexture.create_from_image(img)
 
 
@@ -27,9 +44,6 @@ func activate(p_owner_id: int, p_duration: float) -> void:
 	visible = true
 	call_deferred("set_physics_process", true)
 	collision_shape.set_deferred("disabled", false)
-
-	# Visual effect
-	modulate = Color(1, 0.6, 0, 1)  # Orange flame color
 
 
 func deactivate() -> void:

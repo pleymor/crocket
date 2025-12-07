@@ -44,14 +44,14 @@ signal died()
 
 
 func _ready() -> void:
-	# Set player color
-	var color := PlayerData.get_color_for_player(player_id)
-	sprite.modulate = color
-
-	# Create placeholder texture if none exists
-	if sprite.texture == null:
-		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		img.fill(Color.WHITE)
+	# Load player sprite based on player_id
+	var sprite_path := "res://assets/sprites/players/player_%d.png" % player_id
+	if ResourceLoader.exists(sprite_path):
+		sprite.texture = load(sprite_path)
+	else:
+		# Fallback: create placeholder texture
+		var img := Image.create(32, 43, false, Image.FORMAT_RGBA8)
+		img.fill(PlayerData.get_color_for_player(player_id))
 		sprite.texture = ImageTexture.create_from_image(img)
 
 	# Setup timers

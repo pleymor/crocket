@@ -31,8 +31,11 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 	lifetime_timer.timeout.connect(_on_lifetime_timeout)
 
-	# Create placeholder texture
-	if sprite.texture == null:
+	# Load rocket sprite or create placeholder
+	var rocket_path := "res://assets/sprites/rockets/rocket.png"
+	if ResourceLoader.exists(rocket_path):
+		sprite.texture = load(rocket_path)
+	elif sprite.texture == null:
 		var img := Image.create(16, 8, false, Image.FORMAT_RGBA8)
 		img.fill(Color.WHITE)
 		sprite.texture = ImageTexture.create_from_image(img)

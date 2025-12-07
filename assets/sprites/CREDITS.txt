@@ -1,0 +1,10 @@
+ASSET CREDITS
+=============
+
+Player, Tile, and Rocket sprites from:
+  "Top-down Shooter" by Kenney (www.kenney.nl)
+  License: CC0 1.0 Universal (Public Domain)
+  https://kenney.nl/assets/top-down-shooter
+
+These assets are free to use in any project, commercial or otherwise,
+with no attribution required (though appreciated).

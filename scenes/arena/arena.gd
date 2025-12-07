@@ -29,26 +29,56 @@ signal arena_ready()
 var _grid: Dictionary = {}  # Vector2i -> TileType
 var _wall_bodies: Dictionary = {}  # Vector2i -> StaticBody2D
 
+# Tile textures
+var _floor_texture: Texture2D
+var _wall_indestructible_texture: Texture2D
+var _wall_destructible_texture: Texture2D
+
 
 func _ready() -> void:
 	EventBus.wall_destroyed.connect(_on_wall_destroyed)
+	_load_textures()
+
+
+func _load_textures() -> void:
+	# Try to load tile textures from assets
+	var floor_path := "res://assets/sprites/tiles/floor.png"
+	var wall_ind_path := "res://assets/sprites/tiles/wall_indestructible.png"
+	var wall_dest_path := "res://assets/sprites/tiles/wall_destructible.png"
+
+	if ResourceLoader.exists(floor_path):
+		_floor_texture = load(floor_path)
+	if ResourceLoader.exists(wall_ind_path):
+		_wall_indestructible_texture = load(wall_ind_path)
+	if ResourceLoader.exists(wall_dest_path):
+		_wall_destructible_texture = load(wall_dest_path)
 
 
 func _draw() -> void:
 	# Draw all tiles
 	for pos in _grid:
 		var tile_type: TileType = _grid[pos]
-		var rect := Rect2(Vector2(pos) * TILE_SIZE, Vector2(TILE_SIZE, TILE_SIZE))
+		var draw_pos := Vector2(pos) * TILE_SIZE
+		var rect := Rect2(draw_pos, Vector2(TILE_SIZE, TILE_SIZE))
 
 		match tile_type:
 			TileType.FLOOR:
-				draw_rect(rect, Color(0.15, 0.15, 0.2))  # Dark gray floor
+				if _floor_texture:
+					draw_texture(_floor_texture, draw_pos)
+				else:
+					draw_rect(rect, Color(0.15, 0.15, 0.2))
 			TileType.WALL_INDESTRUCTIBLE:
-				draw_rect(rect, Color(0.3, 0.3, 0.35))  # Gray wall
-				draw_rect(rect.grow(-2), Color(0.4, 0.4, 0.45))  # Lighter center
+				if _wall_indestructible_texture:
+					draw_texture(_wall_indestructible_texture, draw_pos)
+				else:
+					draw_rect(rect, Color(0.3, 0.3, 0.35))
+					draw_rect(rect.grow(-2), Color(0.4, 0.4, 0.45))
 			TileType.WALL_DESTRUCTIBLE:
-				draw_rect(rect, Color(0.5, 0.3, 0.2))  # Brown wall
-				draw_rect(rect.grow(-2), Color(0.6, 0.4, 0.25))  # Lighter center
+				if _wall_destructible_texture:
+					draw_texture(_wall_destructible_texture, draw_pos)
+				else:
+					draw_rect(rect, Color(0.5, 0.3, 0.2))
+					draw_rect(rect.grow(-2), Color(0.6, 0.4, 0.25))
 
 
 func generate(player_count: int) -> void:
