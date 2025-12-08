@@ -44,15 +44,42 @@ signal died()
 
 
 func _ready() -> void:
-	# Load player sprite based on player_id
-	var sprite_path := "res://assets/sprites/players/player_%d.png" % player_id
-	if ResourceLoader.exists(sprite_path):
-		sprite.texture = load(sprite_path)
+	# Load player sprite from spritesheet
+	var sheet_path := "res://assets/sprites/players/characters_sheet.png"
+	if ResourceLoader.exists(sheet_path):
+		var sheet: Texture2D = load(sheet_path)
+		var atlas := AtlasTexture.new()
+		atlas.atlas = sheet
+		# Each character is 32x32, sheet is 12 columns x 21 rows
+		# Select different characters for each player
+		# Characters at rows: 0 (knight), 3 (mage), 6 (archer), 9 (rogue)
+		var char_rows: Array[int] = [0, 3, 6, 9]
+		var row: int = char_rows[player_id % 4]
+		atlas.region = Rect2(0, row * 32, 32, 32)
+		sprite.texture = atlas
+		sprite.scale = Vector2(1.5, 1.5)  # Scale up for better visibility
 	else:
-		# Fallback: create placeholder texture
-		var img := Image.create(32, 43, false, Image.FORMAT_RGBA8)
-		img.fill(PlayerData.get_color_for_player(player_id))
+		# Fallback: create colored placeholder
+		var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+		var color := PlayerData.get_color_for_player(player_id)
+		# Draw a simple character shape
+		for x in range(32):
+			for y in range(32):
+				var cx := x - 16
+				var cy := y - 16
+				# Head (circle at top)
+				if cy < -4 and cx * cx + (cy + 10) * (cy + 10) < 36:
+					img.set_pixel(x, y, color)
+				# Body (rectangle)
+				elif cy >= -4 and cy < 8 and abs(cx) < 6:
+					img.set_pixel(x, y, color)
+				# Legs
+				elif cy >= 8 and cy < 16 and (abs(cx - 3) < 3 or abs(cx + 3) < 3):
+					img.set_pixel(x, y, color)
+				else:
+					img.set_pixel(x, y, Color(0, 0, 0, 0))
 		sprite.texture = ImageTexture.create_from_image(img)
+		sprite.scale = Vector2(1.5, 1.5)
 
 	# Setup timers
 	fire_cooldown_timer.wait_time = base_fire_cooldown

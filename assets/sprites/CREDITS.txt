@@ -1,7 +1,12 @@
 ASSET CREDITS
 =============
 
-Player, Tile, and Rocket sprites from:
+Character sprites from:
+  "32x32 RPG Character Sprites" by Eldiran
+  License: CC0 1.0 Universal (Public Domain)
+  https://opengameart.org/content/32x32-rpg-character-sprites
+
+Tile and Rocket sprites from:
   "Top-down Shooter" by Kenney (www.kenney.nl)
   License: CC0 1.0 Universal (Public Domain)
   https://kenney.nl/assets/top-down-shooter
