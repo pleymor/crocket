@@ -15,7 +15,7 @@ func _ready() -> void:
 
 	# Create flame texture - radial gradient
 	if sprite.texture == null:
-		var size := 48
+		var size := 32
 		var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
 		var center := Vector2(size / 2, size / 2)
 
